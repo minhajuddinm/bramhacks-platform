@@ -799,3 +799,5 @@ details.faq p { padding: 0 0 18px; color: var(--ink-2); max-width: 70ch; }
 .msn-stage { grid-template-columns: minmax(0, 1fr); }
 .msn-rail { justify-self: start; }
 .hero2-title { font-size: clamp(64px, min(15vw, 25svh), 250px); }
+.msn-head { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.msn-head h2 { font-size: clamp(40px, 5.6vw, 92px); }
