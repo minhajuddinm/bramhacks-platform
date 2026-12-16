@@ -12,9 +12,9 @@ create table settings (
   team_min int not null default 3,
   team_max int not null default 5,
   rsvp_hours int not null default 72,
-  apps_close timestamptz not null default '2027-02-01 23:59-05',
-  team_lock_at timestamptz not null default '2027-03-12 23:00-05',
-  submit_by timestamptz not null default '2027-03-14 12:00-04',
+  apps_close timestamptz not null default '2027-02-07 23:59-05',
+  team_lock_at timestamptz not null default '2027-03-12 21:00-05',
+  submit_by timestamptz not null default '2027-03-14 11:00-04',
   judging_locks_at timestamptz not null default '2027-03-14 14:30-04',
   teams_locked_manually boolean not null default false,
   judging_closed boolean not null default false

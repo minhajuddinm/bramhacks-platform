@@ -110,7 +110,7 @@ function Body() {
               <tbody>{RUBRIC.map((r) => <tr key={r.id}><td><b>{r.label}</b></td><td className="num">{r.weight}%</td><td>{r.help}</td></tr>)}</tbody>
             </table>
           </div>
-          <p className="small faint">Briefing: Sunday 11:30 AM in the judges' room, 20 minutes. Covers the rubric, conflicts of interest and how to score on a phone.</p>
+          <p className="small faint">Briefing: Sunday 11:00 AM in the judges' room, 20 minutes. Covers the rubric, conflicts of interest and how to score on a phone.</p>
         </section>
       )}
 

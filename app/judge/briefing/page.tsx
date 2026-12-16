@@ -16,15 +16,15 @@ function Body() {
   const judge = state.judges.find((j) => j.id === jid);
   return (
     <>
-      <PageHead title="Judge briefing" sub="In person Sunday 11:30 AM in the judges' room, 20 minutes. Read this first if you cannot make it." />
+      <PageHead title="Judge briefing" sub="In person Sunday 11:00 AM in the judges' room, 20 minutes, while teams finish submitting. Read this first if you cannot make it." />
       <div className="layout-2" style={{ alignItems: 'start' }}>
         <div className="prose card">
           <h2>How judging works</h2>
           <ol>
-            <li>Submissions close Sunday at noon. Organizers assign 3 judges to each project, spread evenly.</li>
+            <li>Submissions close Sunday at 11 AM. Organizers assign 3 judges to each project, spread evenly.</li>
             <li>Visit each team's table for a 5 minute demo and 2 minutes of questions. Open the code and video links if you need more.</li>
             <li>Mark each criterion from 1 to 5 on this site. When you submit, your score locks.</li>
-            <li>Scores close Sunday 2:30 PM. Organizers check the top projects, then the panel picks winners per mission.</li>
+            <li>Rounds run 11:30 AM to 2:30 PM, when scores close. Organizers check the top projects, then the panel picks winners per mission.</li>
           </ol>
           <h2>Conflicts of interest</h2>
           <p>If you know a team member personally, work with them, or advised them during the event, tell an organizer before you score. They will swap the project to another judge.</p>

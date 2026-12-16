@@ -26,7 +26,7 @@ function Body() {
   if (!mine.length) {
     return (
       <>
-        <PageHead title={`Hi ${judge?.name.split(' ')[0] ?? ''}`} sub="Your projects appear here once organizers assign judges, usually right after submissions close Sunday at noon." />
+        <PageHead title={`Hi ${judge?.name.split(' ')[0] ?? ''}`} sub="Your projects appear here once organizers assign judges, usually right after submissions close Sunday at 11 AM." />
         <div className="card stack-s">
           <p>No projects assigned yet.</p>
           <p className="small faint">To see a full judging round in this demo, switch the phase in the top bar to Judging.</p>

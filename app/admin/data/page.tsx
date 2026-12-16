@@ -50,7 +50,7 @@ function Body() {
         <div className="table-wrap" style={{ maxHeight: 360, overflow: 'auto' }}>
           <table className="stack-table">
             <thead><tr><th scope="col">Time</th><th scope="col">Type</th><th scope="col">What happened</th></tr></thead>
-            <tbody>{[...state.log].reverse().slice(0, 60).map((l) => <tr key={l.id}><td data-l="Time" className="num" style={{ whiteSpace: 'nowrap' }}>{fmtDateTime(l.at)}</td><td data-l="Type"><span className="tag">{l.kind}</span></td><td data-l="What">{l.text}</td></tr>)}</tbody>
+            <tbody>{[...state.log].sort((a, b) => b.at - a.at).slice(0, 60).map((l) => <tr key={l.id}><td data-l="Time" className="num" style={{ whiteSpace: 'nowrap' }}>{fmtDateTime(l.at)}</td><td data-l="Type"><span className="tag">{l.kind}</span></td><td data-l="What">{l.text}</td></tr>)}</tbody>
           </table>
         </div>
       </section>

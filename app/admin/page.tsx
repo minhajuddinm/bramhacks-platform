@@ -110,7 +110,7 @@ function Body() {
       <section className="card" aria-labelledby="log-h">
         <div className="card-head"><h2 id="log-h">Activity</h2><Link href="/admin/data" className="small">Full audit log</Link></div>
         <ul className="list">
-          {[...state.log].reverse().slice(0, 8).map((l) => (
+          {[...state.log].sort((a, b) => b.at - a.at).slice(0, 8).map((l) => (
             <li key={l.id} className="row-between" style={{ flexWrap: 'nowrap' }}>
               <span className="row" style={{ gap: 10, flexWrap: 'nowrap' }}><span className="tag tag-plain">{l.kind}</span>{l.text}</span>
               <span className="tiny faint" style={{ whiteSpace: 'nowrap' }}>{ago(l.at, state.now)}</span>

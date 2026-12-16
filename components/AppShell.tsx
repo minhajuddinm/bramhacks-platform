@@ -109,7 +109,7 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
       );
     });
 
-  const initials = session.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+  const initials = session.name.replace(/\(.*?\)|,.*$/g, '').split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 
   return (
     <div className="app">
