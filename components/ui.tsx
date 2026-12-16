@@ -178,7 +178,7 @@ export function Bar({ parts, label }: { parts: { value: number; cls?: string; na
       <div className="legend" aria-hidden="true">
         {parts.map((p) => (
           <span key={p.name}>
-            <i style={{ background: p.cls === 'go' ? 'var(--go)' : p.cls === 'flare' ? 'var(--flare)' : p.cls === 'warn' ? 'var(--warn)' : p.cls === 'muted' ? 'var(--line-2)' : 'var(--brand)' }} />
+            <i style={{ background: p.cls === 'go' ? 'var(--go)' : p.cls === 'flare' ? 'var(--flare)' : p.cls === 'warn' ? 'var(--warn)' : p.cls === 'muted' ? 'var(--line-2)' : p.cls === 'stop' ? 'var(--stop)' : 'var(--brand)' }} />
             {p.name} <b className="num">{p.value}</b>
           </span>
         ))}

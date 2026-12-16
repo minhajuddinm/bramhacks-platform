@@ -393,6 +393,7 @@ legend { font-weight: 800; font-size: 15px; padding: 0; margin-bottom: 8px; }
 .bar i.flare { background: var(--brand); }
 .bar i.warn { background: var(--warn); }
 .bar i.muted { background: var(--line-2); }
+.bar i.stop { background: var(--stop); }
 .bar-lg { height: 18px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -433,7 +434,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .avatar-s { width: 30px; height: 30px; font-size: 12px; }
 .avatar-brand { background: var(--brand); color: var(--on-brand); }
 .who strong { display: block; font-size: 14px; line-height: 1.25; }
-.who span { font-size: 13px; color: var(--ink-3); }
+.who span:not(.avatar) { font-size: 13px; color: var(--ink-3); }
+.who strong { color: var(--ink); }
 .main { padding: 30px clamp(16px, 3vw, 44px) 72px; display: grid; gap: 22px; align-content: start; max-width: 1400px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .page-head h1 { font-size: clamp(30px, 3.8vw, 46px); text-transform: uppercase; line-height: .95; }
@@ -791,3 +793,9 @@ details.faq p { padding: 0 0 18px; color: var(--ink-2); max-width: 70ch; }
   .sched-card { position: relative; top: 0; }
   .final-word { transform: none; }
 }
+
+/* Fixes after first browser pass */
+.demo-bar .wrap { max-width: none; }
+.msn-stage { grid-template-columns: minmax(0, 1fr); }
+.msn-rail { justify-self: start; }
+.hero2-title { font-size: clamp(64px, min(15vw, 25svh), 250px); }

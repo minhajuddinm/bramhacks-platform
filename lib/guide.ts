@@ -26,7 +26,7 @@ export function guide(path: string, s: State, session: Session | null): Guide {
   const locked = E.teamsLocked(s);
   const sub = team ? s.submissions.find((x) => x.teamId === team.id) : undefined;
   const c = E.counts(s);
-  const open = E.openTickets(s);
+  const open = E.openTickets(s).filter((t) => !t.claimedBy);
 
   switch (path) {
     // ---------------- Participant ----------------
@@ -77,7 +77,7 @@ export function guide(path: string, s: State, session: Session | null): Guide {
       if (s.phase === 'waves') return { next: act('Send the next wave', `${E.released(s)} of ${s.settings.capacity} places are released. Send another wave or run the waitlist refill.`, '/admin/waves', 'Open waves') };
       if (s.phase === 'event') {
         const loose = s.people.filter((p) => p.status === 'confirmed' && !p.teamId).length;
-        if (open.length) return { next: act(`${open.length} people are waiting for help`, 'Check the help queue and send a mentor if nobody has claimed it.', '/admin/mentors', 'Open help queue') };
+        if (open.length) return { next: act(`${open.length} help ${open.length === 1 ? 'request has' : 'requests have'} no mentor yet`, 'Open the help queue and send a mentor to each table.', '/admin/mentors', 'Open help queue') };
         if (loose && !locked) return { next: act(`${loose} people still need a team`, `Teams lock at ${fmtDateTime(s.settings.teamLockAt)}. Place them now.`, '/admin/teams', 'Open teams') };
         return { next: act('Run check-in', 'Open the door scanner on a phone or tablet at each entrance.', '/door', 'Open door scanner') };
       }
@@ -101,7 +101,7 @@ export function guide(path: string, s: State, session: Session | null): Guide {
     case '/admin/updates':
       return { next: act('Post an update or answer a question', 'Updates appear for everyone at once. Pin anything about the schedule.'), how: ['Write a title and message', 'Choose who sees it', 'Pin it if it matters all weekend'] };
     case '/admin/mentors':
-      return { next: open.length ? act(`${open.length} open help requests`, 'If no mentor has claimed one in 10 minutes, send someone over.') : done('Nobody is waiting for help', 'Mentor slots and the help queue show here.') };
+      return { next: open.length ? act(`${open.length} help ${open.length === 1 ? 'request has' : 'requests have'} no mentor yet`, 'If nobody claims one within 10 minutes, send a mentor over yourself.') : done('Nobody is waiting for help', 'Mentor slots and the help queue show here.') };
     case '/admin/data':
       return { next: wait('Export or delete data', 'Exports leave out accessibility notes unless you tick the box. After the event, press Delete all to meet the retention rule.') };
 

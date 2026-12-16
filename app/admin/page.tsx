@@ -71,7 +71,7 @@ function Body() {
           { name: 'Invited', value: c.invited },
           { name: 'Waitlist', value: c.waitlisted, cls: 'warn' },
           { name: 'Not yet reviewed', value: c.applied, cls: 'muted' },
-          { name: 'Declined or expired', value: c.declined + c.expired + c.withdrawn, cls: 'flare' },
+          { name: 'Declined or expired', value: c.declined + c.expired + c.withdrawn, cls: 'stop' },
         ]} />
       </section>
 
