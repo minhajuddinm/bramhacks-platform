@@ -4,8 +4,9 @@ import { usePathname } from 'next/navigation';
 import type { ComponentType, ReactNode } from 'react';
 import {
   BarChart3, ClipboardCheck, Database, Gavel, Inbox, LayoutDashboard, LifeBuoy, ListChecks, LogOut, Mail, Megaphone,
-  QrCode, ScanLine, Send, Ticket, Upload, UserPlus, Users, Waves, BookOpen, CalendarClock,
+  QrCode, ScanLine, Send, Ticket, Upload, UserPlus, Users, Waves, BookOpen, CalendarClock, ArrowRight, CheckCircle2, Clock,
 } from 'lucide-react';
+import { guide, type NextInfo } from '@/lib/guide';
 import { Mark } from './ui';
 import { PERSONAS, useStore } from '@/lib/store';
 import * as E from '@/lib/engine';
@@ -147,15 +148,46 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
   );
 }
 
-export function PageHead({ title, sub, actions }: { title: string; sub?: ReactNode; actions?: ReactNode }) {
+export function PageHead({ title, sub, actions, steps }: { title: string; sub?: ReactNode; actions?: ReactNode; steps?: string[] }) {
+  const pathname = usePathname();
+  const { state, session } = useStore();
+  const g = guide(pathname, state, session);
+  const how = steps ?? g.how;
   return (
-    <div className="page-head">
-      <div>
-        <h1>{title}</h1>
-        {sub && <p>{sub}</p>}
+    <>
+      <div className="page-head">
+        <div>
+          <h1>{title}</h1>
+          {sub && <p>{sub}</p>}
+        </div>
+        {actions && <div className="row">{actions}</div>}
       </div>
-      {actions && <div className="row">{actions}</div>}
-    </div>
+      {g.next && <NextStep {...g.next} />}
+      {how && how.length > 0 && (
+        <ol className="how" aria-label="How this page works">
+          {how.map((h) => <li key={h}>{h}</li>)}
+        </ol>
+      )}
+    </>
+  );
+}
+
+export function NextStep({ tone, title, body, href, cta }: NextInfo) {
+  const Icon = tone === 'done' ? CheckCircle2 : tone === 'wait' ? Clock : ArrowRight;
+  return (
+    <section className={`next${tone === 'done' ? ' next-done' : tone === 'wait' ? ' next-wait' : ''}`} aria-label="Next step">
+      <span className="next-ic"><Icon aria-hidden={true} /></span>
+      <div>
+        <div className="next-label">{tone === 'done' ? 'Done' : tone === 'wait' ? 'Nothing to do yet' : 'Your next step'}</div>
+        <h2>{title}</h2>
+        <p>{body}</p>
+      </div>
+      {href && cta && (
+        <div className="next-act">
+          {href.startsWith('#') ? <a className={tone === 'act' ? 'btn btn-black' : 'btn'} href={href}>{cta}</a> : <Link className={tone === 'act' ? 'btn btn-black' : 'btn'} href={href}>{cta}</Link>}
+        </div>
+      )}
+    </section>
   );
 }
 

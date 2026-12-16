@@ -11,18 +11,18 @@ export function usePageTitle(title: string) {
   }, [title]);
 }
 
-/** Wordmark: a ring with an orbiting dot, cut by the Brampton flare. */
+/** Wordmark: a yellow hazard tile with a black orbit and a rising dot. */
 export function Mark({ sub = true }: { sub?: boolean }) {
   return (
     <>
       <svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="15" fill="var(--brand)" />
-        <ellipse cx="16" cy="16" rx="11" ry="4.6" fill="none" stroke="#fff" strokeWidth="1.6" transform="rotate(-28 16 16)" />
-        <circle cx="16" cy="16" r="4.4" fill="#fff" />
-        <circle cx="25.2" cy="11" r="2.4" fill="var(--flare)" />
+        <rect x="1" y="1" width="30" height="30" rx="3" fill="#ffd400" />
+        <ellipse cx="16" cy="17" rx="11" ry="4.4" fill="none" stroke="#0a0a0a" strokeWidth="2" transform="rotate(-28 16 17)" />
+        <circle cx="16" cy="17" r="4.2" fill="#0a0a0a" />
+        <circle cx="24.6" cy="10.4" r="2.6" fill="#0a0a0a" />
       </svg>
       <span>
-        BramHacks<span style={{ color: 'var(--flare)' }}>27</span>
+        BramHacks<span style={{ color: 'var(--brand)' }}>27</span>
         {sub && <small>City of Brampton</small>}
       </span>
     </>
@@ -32,26 +32,26 @@ export function Mark({ sub = true }: { sub?: boolean }) {
 const GLYPHS: Record<string, ReactNode> = {
   orbit: (
     <>
-      <ellipse cx="32" cy="32" rx="17" ry="7" fill="none" stroke="#fff" strokeWidth="2.4" transform="rotate(-24 32 32)" />
-      <circle cx="32" cy="32" r="6" fill="#fff" />
-      <circle cx="47" cy="25" r="3" fill="#fff" />
+      <ellipse cx="32" cy="32" rx="17" ry="7" fill="none" stroke="currentColor" strokeWidth="2.4" transform="rotate(-24 32 32)" />
+      <circle cx="32" cy="32" r="6" fill="currentColor" />
+      <circle cx="47" cy="25" r="3" fill="currentColor" />
     </>
   ),
-  pulse: <path d="M14 34h9l4-10 6 18 5-12 3 4h9" fill="none" stroke="#fff" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />,
+  pulse: <path d="M14 34h9l4-10 6 18 5-12 3 4h9" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />,
   antenna: (
     <>
-      <path d="M22 40a14 14 0 0 1 20-20" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
-      <path d="M27 35a7 7 0 0 1 10-10" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="32" cy="30" r="3" fill="#fff" />
-      <path d="M32 33v14M25 47h14" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+      <path d="M22 40a14 14 0 0 1 20-20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <path d="M27 35a7 7 0 0 1 10-10" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="32" cy="30" r="3" fill="currentColor" />
+      <path d="M32 33v14M25 47h14" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
     </>
   ),
   rocket: (
     <>
-      <path d="M32 13c7 6 9 15 6 25H26c-3-10-1-19 6-25z" fill="#fff" />
-      <circle cx="32" cy="26" r="3.2" fill="currentColor" />
-      <path d="M26 38l-5 6 6-1M38 38l5 6-6-1" fill="#fff" />
-      <path d="M29 42l3 8 3-8" fill="var(--flare)" />
+      <path d="M32 13c7 6 9 15 6 25H26c-3-10-1-19 6-25z" fill="currentColor" />
+      <circle cx="32" cy="26" r="3.2" fill="#0a0a0a" />
+      <path d="M26 38l-5 6 6-1M38 38l5 6-6-1" fill="currentColor" />
+      <path d="M29 42l3 8 3-8" fill="#ffd400" />
     </>
   ),
 };
@@ -61,8 +61,9 @@ export function Patch({ mission, small }: { mission: string; small?: boolean }) 
   const m = missionById(mission);
   return (
     <svg viewBox="0 0 64 64" className={small ? 'patch patch-s' : 'patch'} role="img" aria-label={`${m.name} mission`} style={{ color: `var(${m.hue})` }}>
-      <circle cx="32" cy="32" r="31" fill="currentColor" />
-      <circle cx="32" cy="32" r="27" fill="none" stroke="#ffffff66" strokeWidth="1.2" strokeDasharray="2 3" />
+      <circle cx="32" cy="32" r="31" fill="#0a0a0a" />
+      <circle cx="32" cy="32" r="29.5" fill="none" stroke="currentColor" strokeWidth="3" />
+      <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" strokeOpacity=".45" strokeWidth="1.2" strokeDasharray="2 3" />
       {GLYPHS[m.glyph]}
     </svg>
   );
@@ -147,7 +148,7 @@ export function QR({ value, size = 180, label }: { value: string; size?: number;
   const [svg, setSvg] = useState('');
   useEffect(() => {
     let live = true;
-    QRCode.toString(value, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#0c1622', light: '#ffffff' } }).then((s) => live && setSvg(s));
+    QRCode.toString(value, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#0a0a0a', light: '#ffffff' } }).then((s) => live && setSvg(s));
     return () => { live = false; };
   }, [value]);
   return (

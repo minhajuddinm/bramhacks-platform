@@ -28,7 +28,7 @@ export async function POST(req: Request) {
       { id: 'mission', header: 'Mission', body: pass.mission || 'Choose at team matching' },
     ],
     barcode: { type: 'QR_CODE', value: pass.code, alternateText: pass.code },
-    hexBackgroundColor: '#0c1622',
+    hexBackgroundColor: '#0a0a0a',
     validTimeInterval: { start: { date: EVENT_INFO.doorsOpen }, end: { date: EVENT_INFO.ends } },
   };
 

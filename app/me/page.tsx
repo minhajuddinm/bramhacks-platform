@@ -77,7 +77,7 @@ function Body() {
             <p className="muted">When an invited person declines or their RSVP expires, the platform offers the place to the next person right away and emails you{me.smsConsent ? ' and texts you' : ''}. You then have {state.settings.rsvpHours} hours to say yes.</p>
           </div>
           <div className="card card-brand" style={{ textAlign: 'center' }}>
-            <div className="figure-label" style={{ color: '#d3dafc' }}>Your position</div>
+            <div className="figure-label">Your position</div>
             <div className="figure-value" style={{ fontSize: 88 }}>{me.waitlistPos}</div>
             <div className="small muted">of {E.counts(state).waitlisted} waiting</div>
           </div>

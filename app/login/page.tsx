@@ -31,9 +31,16 @@ export default function Login() {
       <section className="band">
         <div className="wrap stack-l">
           <div className="stack" style={{ maxWidth: 720 }}>
-            <h1>Pick a role to explore</h1>
-            <p className="muted" style={{ fontSize: 18 }}>This demo has no passwords. The live platform signs people in with a one-time email link, and organizers sign in with City accounts. Everything you do here stays in this browser.</p>
+            <span className="eyebrow">Demo sign-in</span>
+            <h1 style={{ textTransform: 'uppercase', fontSize: 'clamp(40px, 6vw, 76px)', lineHeight: .9 }}>Pick who you want to be</h1>
+            <p className="muted" style={{ fontSize: 18 }}>Press one of the cards below. You land on that person&rsquo;s home screen with a yellow box telling you what to do next. You can switch roles any time from the yellow bar at the top.</p>
           </div>
+          <ol className="how" aria-label="How the demo works">
+            <li><b>Pick a role</b> below</li>
+            <li><b>Follow the yellow box</b> on each screen</li>
+            <li><b>Change the phase</b> in the top bar to jump to Friday or judging</li>
+          </ol>
+          <p className="small muted">No passwords here. The live platform signs people in with a one-time email link, and organizers sign in with City accounts. Everything you do stays in this browser.</p>
           <div className="roles">
             {options.map((o) => {
               const Icon = o.icon;

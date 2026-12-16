@@ -70,7 +70,7 @@ function Body() {
           <div className="ticket-qr">
             <QR value={me.code} label={`QR code for pass ${me.code}`} />
             <span className="code">{me.code}</span>
-            <span className="tiny" style={{ color: '#3d4856' }}>Admit one · ID required</span>
+            <span className="tiny" style={{ color: '#3a3a3a' }}>Admit one · ID required</span>
           </div>
         </div>
       </div>
